@@ -3,6 +3,7 @@ import streamlit as st
 from app_model.db import connect_database
 from app_model.records import get_all_records
 from app_model.session import require_login
+from app_model.earthquake import Earthquake
 
 st.set_page_config(page_title="Dashboard", layout="wide")
 require_login()
@@ -47,3 +48,10 @@ right.bar_chart(df.groupby(category)[value].mean())
 
 st.subheader(f"Every row: {value}")
 st.line_chart(df[value].reset_index(drop=True))
+
+st.subheader("Strong earthquakes (magnitude 5.0+)")
+for i in range(len(df)):
+    row = df.iloc[i]
+    quake = Earthquake(row["properties_place"], row["properties_type"], row["properties_mag"])
+    if quake.is_strong() and quake.event_type == "earthquake":
+        st.write(quake.place, "-", quake.magnitude)

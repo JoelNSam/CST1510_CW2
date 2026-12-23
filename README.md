@@ -1,11 +1,8 @@
-A README tells anyone how to run your work. **Build.** Create `README.md` and change the parts in `< >`:
+# CST1510 Data App
 
-````
-# <CST1510 Data App>
+A Streamlit app that shows recent earthquake data, for locals and anyone else who wants to explore it.
 
-<It finds data on earthquakes. and it could be used for locals>
-
-**Data:** <where it comes from, with the link>
+**Data:** [USGS Earthquake Catalog API](https://earthquake.usgs.gov/fdsnws/event/1/)
 
 ## Run it
 
@@ -18,6 +15,8 @@ streamlit run main.py       # start the app
 
 To use the Ask AI page, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and put your key in it (never upload that file).
 
+To run the tests: `python -m pytest`
+
 ## What is in it
 
 | File | Job |
@@ -26,3 +25,4 @@ To use the Ask AI page, copy `.streamlit/secrets.toml.example` to `.streamlit/se
 | `load_data.py` | copies it into the database |
 | `main.py`, `pages/` | the Streamlit app |
 | `app_model/` | the code: database, users, data, login state, AI |
+| `tests/` | tests for users and the Earthquake class |
